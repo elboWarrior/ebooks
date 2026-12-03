@@ -26,7 +26,7 @@ enum AnnotationStore {
 
     private static var directory: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        return base.appendingPathComponent("Leaf/Annotations", isDirectory: true)
+        return base.appendingPathComponent("eBooks/Annotations", isDirectory: true)
     }
 
     private static func file(_ bookID: String) -> URL { directory.appendingPathComponent("\(bookID).json") }

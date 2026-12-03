@@ -42,7 +42,7 @@ final class ReaderModel {
     var currentHref: String?
     /// 浮动面板开关（目录或查找）。告诉 JS：面板开着时点正文只收面板，不翻页
     var showsTOC = false {
-        didSet { if showsTOC != oldValue { call("leaf.setPanelOpen(\(showsTOC))") } }
+        didSet { if showsTOC != oldValue { call("ebooks.setPanelOpen(\(showsTOC))") } }
     }
     var panelTab: PanelTab = .toc
     var searchQuery = ""
@@ -159,14 +159,14 @@ final class ReaderModel {
         guard let webView,
               let arg = try? JSONEncoder().encode(entry.href),
               let json = String(data: arg, encoding: .utf8) else { return }
-        webView.evaluateJavaScript("leaf.goTo(\(json))", completionHandler: nil)
+        webView.evaluateJavaScript("ebooks.goTo(\(json))", completionHandler: nil)
         webView.window?.makeFirstResponder(webView) // 跳完继续用键盘翻页
     }
 
-    func goBack() { if let pdf { pdf.goBack() } else { call("leaf.back()") } }
-    func goForward() { if let pdf { pdf.goForward() } else { call("leaf.forward()") } }
-    func previousPage() { if let pdf { pdf.previousPage() } else { call("leaf.prev()") } }
-    func nextPage() { if let pdf { pdf.nextPage() } else { call("leaf.next()") } }
+    func goBack() { if let pdf { pdf.goBack() } else { call("ebooks.back()") } }
+    func goForward() { if let pdf { pdf.goForward() } else { call("ebooks.forward()") } }
+    func previousPage() { if let pdf { pdf.previousPage() } else { call("ebooks.prev()") } }
+    func nextPage() { if let pdf { pdf.nextPage() } else { call("ebooks.next()") } }
     /// ⌘F：打开面板的查找页；查找框的聚焦由面板自己处理
     func find() {
         panelTab = .search
@@ -179,13 +179,13 @@ final class ReaderModel {
         searchQuery = query
         if let pdf { pdf.search(query); return }
         guard let arg = try? JSONEncoder().encode(query), let json = String(data: arg, encoding: .utf8) else { return }
-        call("leaf.search(\(json))")
+        call("ebooks.search(\(json))")
     }
-    func findNext() { if let pdf { pdf.findNext(1) } else { call("leaf.findNext(1)") } }
-    func findPrevious() { if let pdf { pdf.findNext(-1) } else { call("leaf.findNext(-1)") } }
-    func goToHit(_ index: Int) { if let pdf { pdf.goToHit(index) } else { call("leaf.goToResult(\(index))") } }
+    func findNext() { if let pdf { pdf.findNext(1) } else { call("ebooks.findNext(1)") } }
+    func findPrevious() { if let pdf { pdf.findNext(-1) } else { call("ebooks.findNext(-1)") } }
+    func goToHit(_ index: Int) { if let pdf { pdf.goToHit(index) } else { call("ebooks.goToResult(\(index))") } }
     /// ⌘L：EPUB 由页面弹跳转小条；PDF 弹原生对话框输页码
-    func goToPrompt() { if isPDF { showsPageJump = true } else { call("leaf.goToPrompt()") } }
+    func goToPrompt() { if isPDF { showsPageJump = true } else { call("ebooks.goToPrompt()") } }
     var showsPageJump = false
     var pageCount: Int { pdf?.pageCount ?? 0 }
     func goToPage(_ text: String) {
@@ -203,7 +203,7 @@ final class ReaderModel {
 
     private func pushAnnotations() {
         guard let json = encode(annotations) else { return }
-        call("leaf.setAnnotations(\(json))")
+        call("ebooks.setAnnotations(\(json))")
     }
 
     /// 页面新建了高亮或书签（JS 已算好 CFI、原文、章节、位置号）
@@ -229,7 +229,7 @@ final class ReaderModel {
         annotations.removeAll { $0.id == annotation.id }
         sortAndSave()
         guard let json = encode(annotation.id.uuidString) else { return }
-        call("leaf.removeAnnotation(\(json))")
+        call("ebooks.removeAnnotation(\(json))")
     }
 
     /// 页面按书内顺序回报：JS 比较 CFI 比 Swift 方便
@@ -268,18 +268,18 @@ final class ReaderModel {
 
     func goTo(_ annotation: Annotation) {
         guard let json = encode(annotation.cfi) else { return }
-        call("leaf.showAnnotation(\(json))")
+        call("ebooks.showAnnotation(\(json))")
         // 面板里的列表点过之后还握着键盘焦点，面板收起后再把焦点还给书页，方向键才能翻页
         DispatchQueue.main.async { [weak self] in self?.webView?.window?.makeFirstResponder(self?.webView) }
     }
 
     /// ⌘D：当页有书签就移除，没有就加
-    func toggleBookmark() { if !isPDF { call("leaf.toggleBookmark()") } }
+    func toggleBookmark() { if !isPDF { call("ebooks.toggleBookmark()") } }
 
     /// ⌃⌘D 或选区小条上的「查词」：让页面回报选中的词和位置，再弹系统词典
-    func lookUp() { if !isPDF { call("leaf.lookUpSelection()") } }
+    func lookUp() { if !isPDF { call("ebooks.lookUpSelection()") } }
 
-    func setChromeVisible(_ visible: Bool) { if !isPDF { call("leaf.setChromeVisible(\(visible))") } }
+    func setChromeVisible(_ visible: Bool) { if !isPDF { call("ebooks.setChromeVisible(\(visible))") } }
 
     var highlightCount: Int { annotations.filter { $0.kind == .highlight }.count }
 

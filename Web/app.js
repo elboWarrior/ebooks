@@ -7,7 +7,7 @@ import { STRINGS } from './strings.js'
 import { chunkSections } from './chunks.js'
 
 const $ = s => document.querySelector(s)
-const post = msg => window.webkit?.messageHandlers?.leaf?.postMessage(msg)
+const post = msg => window.webkit?.messageHandlers?.ebooks?.postMessage(msg)
 // Debug 构建才回报耗时（Swift 侧写进日志），正式版这个函数是空的
 const perf = new URLSearchParams(location.search).has('debug')
   ? (name, t0, extra = {}) => post({ type: 'perf', name, ms: Math.round((performance.now() - t0) * 10) / 10, ...extra })
@@ -23,7 +23,7 @@ html {
 @media (prefers-color-scheme: dark) {
   a:link { color: #6cb4ff; }
   /* 书里写死的深色字（常见行内 color:rgb(0,0,0)）在深底上看不见，由 markDarkText 标记 */
-  [data-leaf-dark]:not(a) { color: CanvasText !important; }
+  [data-ebooks-dark]:not(a) { color: CanvasText !important; }
 }
 p, li, blockquote, dd {
   text-align: justify;
@@ -31,7 +31,7 @@ p, li, blockquote, dd {
   orphans: 2;
 }
 /* 自动断词只对西文有用；中日韩文字不需要，关掉后 260KB 的中文章节排版快约 5%（598→571ms） */
-html:not([data-leaf-cjk]) :is(p, li, blockquote, dd) {
+html:not([data-ebooks-cjk]) :is(p, li, blockquote, dd) {
   -webkit-hyphens: auto;
   hyphens: auto;
 }
@@ -59,7 +59,7 @@ const FONTS = {
   serif: 'ui-serif, "New York", "Songti SC", serif',
   literata: '"Literata", "Songti SC", serif',
 }
-// Literata 随包在 Web/fonts（书页 iframe 与 leaf://app 同源，直接引用）；只在选了它时才声明
+// Literata 随包在 Web/fonts（书页 iframe 与 ebooks://app 同源，直接引用）；只在选了它时才声明
 const fontURL = name => new URL(`fonts/${name}`, location.href).href
 const LITERATA_FACES = ['normal', 'italic'].map(style => `@font-face {
   font-family: "Literata"; font-style: ${style}; font-weight: 200 900;
@@ -96,13 +96,13 @@ body { background-color: transparent !important; }
   sepia: `
 html { color-scheme: light !important; background-color: ${SEPIA.bg} !important; color: ${SEPIA.fg}; }
 body { background-color: transparent !important; }
-[data-leaf-dark]:not(a) { color: ${SEPIA.fg} !important; }
+[data-ebooks-dark]:not(a) { color: ${SEPIA.fg} !important; }
 a:link { color: ${SEPIA.link}; }
 `,
   eink: `
 html { color-scheme: light !important; background-color: ${EINK.bg} !important; color: ${EINK.fg}; }
 body { background-color: transparent !important; }
-[data-leaf-dark]:not(a) { color: ${EINK.fg} !important; }
+[data-ebooks-dark]:not(a) { color: ${EINK.fg} !important; }
 a:link, a:visited { color: ${EINK.fg} !important; text-decoration: underline; }
 `,
 }
@@ -204,14 +204,14 @@ const markDarkText = doc => {
     const gray = Math.max(r, g, b) - Math.min(r, g, b) < 40
     return a > 0 && gray && 0.2126 * r + 0.7152 * g + 0.0722 * b < 90
   })
-  for (const el of dark) el.setAttribute('data-leaf-dark', '')
+  for (const el of dark) el.setAttribute('data-ebooks-dark', '')
 }
 
 // 中日韩文字为主的章节打标记，排版时跳过自动断词。取前 2000 字判断，免得遍历整章
 const markCJK = doc => {
   const sample = doc.body?.textContent.slice(0, 2000) ?? ''
   const cjk = sample.match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g)?.length ?? 0
-  if (cjk > sample.replace(/\s/g, '').length / 3) doc.documentElement.setAttribute('data-leaf-cjk', '')
+  if (cjk > sample.replace(/\s/g, '').length / 3) doc.documentElement.setAttribute('data-ebooks-cjk', '')
 }
 
 // 标题字号上限：不少转换书（如 Kindle 中文版）把标题设成正文的 2.5 倍，再叠加字号放大就一行放不下几个字。
@@ -242,11 +242,11 @@ const flatTOC = (items, depth = 0, out = []) => {
   return out
 }
 // Swift 侧调用的入口
-globalThis.leaf = {
+globalThis.ebooks = {
   goTo(href) { jumpTo(href) },
   setPanelOpen(open) { panelOpen = open },
   // 设置里清除了阅读记录：内存里的速度样本也归零，否则下次翻页写回 localStorage
-  resetSpeed() { speed = { bytes: 0, minutes: 0 }; store.set('leaf.readingSpeed', speed); if (lastLocation) renderProgress() },
+  resetSpeed() { speed = { bytes: 0, minutes: 0 }; store.set('ebooks.readingSpeed', speed); if (lastLocation) renderProgress() },
   setPrefs(next) {
     const reopen = view.book && next.writing && next.writing !== prefs.writing
     prefs = { ...prefs, ...next }
@@ -269,7 +269,7 @@ globalThis.leaf = {
   lookUpSelection() { lookUpSelection() },
   // 红绿灯与工具栏浮现时，右上角的书签角标让位
   setChromeVisible(visible) { $('#bookmark').classList.toggle('dim', visible) },
-  // 性能测试用（Debug 构建，启动参数 -LeafDebugSeed N）：全书搜「的」或「the」，每隔几处取一条做成高亮，前 b 条再各加一条书签
+  // 性能测试用（Debug 构建，启动参数 -eBooksDebugSeed N）：全书搜「的」或「the」，每隔几处取一条做成高亮，前 b 条再各加一条书签
   async debugSeed(n, b) {
     const t0 = performance.now()
     const cfis = []
@@ -627,8 +627,8 @@ const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} },
 }
-let progressMode = MODES.includes(store.get('leaf.progressMode')) ? store.get('leaf.progressMode') : 'percent'
-let speed = store.get('leaf.readingSpeed', { bytes: 0, minutes: 0 })
+let progressMode = MODES.includes(store.get('ebooks.progressMode')) ? store.get('ebooks.progressMode') : 'percent'
+let speed = store.get('ebooks.readingSpeed', { bytes: 0, minutes: 0 })
 let lastTurn = null // { at, bytes }：上次亲手翻页的时刻与当时读到的字节位置
 let lastLocation = null
 const bytesAt = loc => (loc?.fraction ?? 0) * (loc?.location?.total ?? 0) * SIZE_PER_LOC
@@ -640,7 +640,7 @@ const sampleSpeed = loc => {
     if (minutes >= 2 / 60 && minutes <= 5 && advanced > 0) {
       speed = { bytes: speed.bytes + advanced, minutes: speed.minutes + minutes }
       if (speed.minutes > 120) speed = { bytes: speed.bytes / 2, minutes: speed.minutes / 2 } // 旧样本慢慢淡出
-      store.set('leaf.readingSpeed', speed)
+      store.set('ebooks.readingSpeed', speed)
     }
   }
   lastTurn = null
@@ -668,7 +668,7 @@ const renderProgress = () => { $('#percent').textContent = progressText(lastLoca
 $('#chapter').addEventListener('click', () => post({ type: 'toggleTOC' })) // 左下角章名 = 目录开关
 $('#percent').addEventListener('click', () => {
   progressMode = MODES[(MODES.indexOf(progressMode) + 1) % MODES.length]
-  store.set('leaf.progressMode', progressMode)
+  store.set('ebooks.progressMode', progressMode)
   renderProgress()
   flashStatus()
 })
@@ -953,7 +953,7 @@ $('#bookmark').addEventListener('click', toggleBookmark)
 try {
   // FB2、FBZ、CBZ 只能靠扩展名认出来，网址带上扩展名
   const format = query.get('format')
-  const file = await fetchBook(`leaf://app/book${format ? `.${format}` : ''}`)
+  const file = await fetchBook(`ebooks://app/book${format ? `.${format}` : ''}`)
   await checkMOBI(file)
   const opened = await makeBook(file)
   if (opened instanceof EPUB) await checkEPUB(opened)
@@ -1030,7 +1030,7 @@ try {
 } catch (e) {
   $('#error').hidden = false
   $('#error').textContent = e instanceof DRMError
-    ? `${t('Can’t open this book')}\n\n${t('This book is protected by DRM. Leaf can only open DRM-free books.')}`
+    ? `${t('Can’t open this book')}\n\n${t('This book is protected by DRM. eBooks can only open DRM-free books.')}`
     : `${t('Can’t open this book')}\n\n${e?.message ?? e}`
   post({ type: 'error', message: `${e?.name}: ${e?.message}\n${e?.stack}` })
 }

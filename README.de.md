@@ -1,41 +1,8 @@
-<p align="center">
-  <img src="docs/images/icon.png" width="128" alt="Leaf">
-</p>
+# eBooks
 
-<h1 align="center">Leaf</h1>
+[Download for macOS](https://download.camille.studio/apps/ebooks/latest/macos-arm64.zip) · [Installation, updates and credits (English)](README.md)
 
-<p align="center">
-  Doppelklicken und lesen. Schließen und fertig.<br>
-  Ein kleiner, nativer E-Book-Reader für den Mac. Kostenlos und Open Source.
-</p>
-
-<p align="center">
-  <a href="https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg"><b>Laden</b></a> ·
-  <a href="https://chengffei.github.io/leaf/">Website</a>
-</p>
-
-<p align="center">
-  <a href="README.md">English</a> ·
-  <a href="README.zh-Hans.md">简体中文</a> ·
-  <a href="README.zh-Hant.md">繁體中文</a> ·
-  <a href="README.ja.md">日本語</a> ·
-  <a href="README.ko.md">한국어</a> ·
-  <a href="README.fr.md">Français</a> ·
-  <b>Deutsch</b> ·
-  <a href="README.es.md">Español</a>
-</p>
-
-<p align="center">
-  <img src="docs/images/reading.png" width="760" alt="Leaf beim Lesen">
-</p>
-
-## Warum Leaf
-
-Ein Buch, ein Fenster. Doppelklicke im Finder auf ein Buch und lies los. Schließt du das Fenster, wird Leaf beendet.
-
-- **Keine Bibliothek.** Nichts importieren, nichts kopieren, kein Account.
-- **Weiterlesen, wo du warst.** Auch wenn du die Datei umbenennst oder verschiebst.
-- **Zu Hause auf dem Mac.** Native Menüs, Tastaturkurzbefehle, Nachschlagen und Übersetzen. Rund 5 MB.
+eBooks is a fork of [Leaf](https://github.com/chengffei/leaf) by Felix Atelier. [GPL-3.0](LICENSE).
 
 ## Gemacht zum Lesen
 
@@ -56,32 +23,6 @@ Ein Buch, ein Fenster. Doppelklicke im Finder auf ein Buch und lies los. Schlie�
 - **Vertikaler Text.** Japanische Bücher mit vertikalem Satz öffnen sich so, die nächste Seite liegt links. Einstellungen › Layout › Schreibrichtung erzwingt vertikal oder horizontal für jedes Buch.
 - **Acht Sprachen.** Englisch, vereinfachtes Chinesisch, traditionelles Chinesisch, Japanisch, Koreanisch, Französisch, Deutsch und Spanisch.
 
-## Im Vergleich
-
-[Readest](https://github.com/readest/readest) kann am meisten. Apple Books ist auf jedem Mac dabei. Calibre verwaltet Sammlungen am besten. Leaf öffnet einfach ein Buch. Siehe den [vollständigen Vergleich](https://chengffei.github.io/leaf/#compare).
-
-## Als Nächstes
-
-- Eigene Schrifteinstellungen vor denen des Verlags, und TXT-Dateien
-- Echte Seitenzahlen und ein Weg zurück nach dem Vorblättern
-- Finder-Vorschaubilder, Quick Look und Spotlight-Suche, später
-
-Nicht geplant: Bibliothek, Store, Account oder Sync.
-
-## Installation
-
-1. Lade [Leaf.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg) und ziehe Leaf in den Ordner „Programme“.
-2. Leaf ist nicht von Apple notarisiert, deshalb blockiert macOS die App beim ersten Start. Öffne sie und klicke auf **Fertig**. Gehe dann zu **Systemeinstellungen › Datenschutz & Sicherheit**, scrolle nach unten und klicke auf **Dennoch öffnen**.
-
-Oder mit Homebrew:
-
-```sh
-brew tap chengffei/tap
-brew trust chengffei/tap
-brew install --cask leaf
-```
-
-Erfordert macOS 15 oder neuer.
 
 ## Tastaturkurzbefehle
 
@@ -98,31 +39,3 @@ Erfordert macOS 15 oder neuer.
 | Lesezeichen | `⌘D` |
 | Notizen | `⇧⌘N` |
 | Nachschlagen | `⌃⌘D` |
-
-## Aus dem Quellcode bauen
-
-Erfordert Xcode 26 und [XcodeGen](https://github.com/yonaskolb/XcodeGen).
-
-```sh
-xcodegen generate
-./scripts/install.sh      # bauen und nach /Applications installieren
-./scripts/make-dmg.sh     # DMG in ~/Downloads erstellen
-```
-
-Architektur und bekannte Fallstricke stehen in [DEVELOPMENT.md](DEVELOPMENT.md) (auf Chinesisch).
-
-## Danksagung
-
-Darstellung und Formatanalyse von [foliate-js](https://github.com/johnfactotum/foliate-js) (MIT). Die Beispielbücher in `TestBooks/` stammen von [Project Gutenberg](https://www.gutenberg.org/) und sind gemeinfrei.
-
-## Mitwirken
-
-Beiträge sind willkommen. Für Code-Beiträge musst du dem [Contributor License Agreement](CLA.md) zustimmen.
-
-## Lizenz
-
-[GPL-3.0](LICENSE). foliate-js behält seine MIT-Lizenz in `Web/foliate/LICENSE`.
-
----
-
-<sub>Made by Felix Atelier</sub>

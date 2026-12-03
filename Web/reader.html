@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src ebooks: blob: data:; script-src ebooks: blob: 'unsafe-inline'; style-src ebooks: blob: data: 'unsafe-inline'; connect-src ebooks: blob: data:; object-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="app.css">
 </head>
@@ -29,7 +30,7 @@
 <footer id="status"><span id="chapter"></span><input id="scrub" type="range" min="0" max="1000" value="0"><span id="percent"></span></footer>
 <div id="error" hidden></div>
 <script>
-const report = m => window.webkit?.messageHandlers?.leaf?.postMessage({ type: "error", message: m })
+const report = m => window.webkit?.messageHandlers?.ebooks?.postMessage({ type: "error", message: m })
 addEventListener("error", e => report(`${e.message} @${e.filename}:${e.lineno}`))
 for (const level of ["error", "warn"]) {
   const orig = console[level]

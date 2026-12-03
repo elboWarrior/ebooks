@@ -2209,7 +2209,7 @@
         }
       }
     },
-    "Leaf remembers your place in %lld books.": {
+    "eBooks remembers your place in %lld books.": {
       "localizations": {
         "en": {
           "variations": {
@@ -2217,13 +2217,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Leaf remembers your place in %lld book."
+                  "value": "eBooks remembers your place in %lld book."
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Leaf remembers your place in %lld books."
+                  "value": "eBooks remembers your place in %lld books."
                 }
               }
             }
@@ -2232,13 +2232,13 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leaf 记着 %lld 本书的阅读位置。"
+            "value": "eBooks 记着 %lld 本书的阅读位置。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leaf 記著 %lld 本書的閱讀位置。"
+            "value": "eBooks 記著 %lld 本書的閱讀位置。"
           }
         },
         "ja": {
@@ -2259,13 +2259,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Leaf se souvient de votre position dans %lld livre."
+                  "value": "eBooks se souvient de votre position dans %lld livre."
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Leaf se souvient de votre position dans %lld livres."
+                  "value": "eBooks se souvient de votre position dans %lld livres."
                 }
               }
             }
@@ -2277,13 +2277,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Leaf merkt sich die Leseposition in %lld Buch."
+                  "value": "eBooks merkt sich die Leseposition in %lld Buch."
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Leaf merkt sich die Leseposition in %lld Büchern."
+                  "value": "eBooks merkt sich die Leseposition in %lld Büchern."
                 }
               }
             }
@@ -2295,13 +2295,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Leaf recuerda dónde te quedaste en %lld libro."
+                  "value": "eBooks recuerda dónde te quedaste en %lld libro."
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Leaf recuerda dónde te quedaste en %lld libros."
+                  "value": "eBooks recuerda dónde te quedaste en %lld libros."
                 }
               }
             }
@@ -2309,18 +2309,18 @@
         }
       }
     },
-    "Leaf will forget where you stopped in every book and how fast you read. Your books stay as they are.": {
+    "eBooks will forget where you stopped in every book and how fast you read. Your books stay as they are.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leaf 会忘掉每本书读到哪，以及你的阅读速度。书本身不受影响。"
+            "value": "eBooks 会忘掉每本书读到哪，以及你的阅读速度。书本身不受影响。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leaf 會忘掉每本書讀到哪裡，以及你的閱讀速度。書本身不受影響。"
+            "value": "eBooks 會忘掉每本書讀到哪裡，以及你的閱讀速度。書本身不受影響。"
           }
         },
         "ja": {
@@ -2338,19 +2338,19 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leaf oubliera votre position dans chaque livre et votre vitesse de lecture. Vos livres ne sont pas modifiés."
+            "value": "eBooks oubliera votre position dans chaque livre et votre vitesse de lecture. Vos livres ne sont pas modifiés."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leaf vergisst die Leseposition in allen Büchern und dein Lesetempo. Deine Bücher bleiben unverändert."
+            "value": "eBooks vergisst die Leseposition in allen Büchern und dein Lesetempo. Deine Bücher bleiben unverändert."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leaf olvidará dónde te quedaste en cada libro y tu ritmo de lectura. Tus libros no se modifican."
+            "value": "eBooks olvidará dónde te quedaste en cada libro y tu ritmo de lectura. Tus libros no se modifican."
           }
         }
       }
@@ -3183,48 +3183,48 @@
         }
       }
     },
-    "Open EPUB books in Leaf when you double-click them?": {
+    "Open EPUB books in eBooks when you double-click them?": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "以后双击 EPUB 都用 Leaf 打开？"
+            "value": "以后双击 EPUB 都用 eBooks 打开？"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "以後按兩下 EPUB 都用 Leaf 打開？"
+            "value": "以後按兩下 EPUB 都用 eBooks 打開？"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "EPUB をダブルクリックしたら Leaf で開きますか？"
+            "value": "EPUB をダブルクリックしたら eBooks で開きますか？"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "EPUB을 이중 클릭하면 Leaf로 열까요?"
+            "value": "EPUB을 이중 클릭하면 eBooks로 열까요?"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir les livres EPUB dans Leaf d’un double-clic ?"
+            "value": "Ouvrir les livres EPUB dans eBooks d’un double-clic ?"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "EPUB-Bücher per Doppelklick in Leaf öffnen?"
+            "value": "EPUB-Bücher per Doppelklick in eBooks öffnen?"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Abrir los libros EPUB en Leaf con doble clic?"
+            "value": "¿Abrir los libros EPUB en eBooks con doble clic?"
           }
         }
       }
@@ -4655,48 +4655,48 @@
         }
       }
     },
-    "Takes effect the next time Leaf opens.": {
+    "Takes effect the next time eBooks opens.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wird beim nächsten Öffnen von Leaf wirksam."
+            "value": "Wird beim nächsten Öffnen von eBooks wirksam."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se aplicará la próxima vez que abras Leaf."
+            "value": "Se aplicará la próxima vez que abras eBooks."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prend effet à la prochaine ouverture de Leaf."
+            "value": "Prend effet à la prochaine ouverture de eBooks."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "次回 Leaf を開いたときに反映されます。"
+            "value": "次回 eBooks を開いたときに反映されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "다음에 Leaf를 열 때 적용됩니다."
+            "value": "다음에 eBooks를 열 때 적용됩니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "下次打开 Leaf 时生效。"
+            "value": "下次打开 eBooks 时生效。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "下次開啟 Leaf 時生效。"
+            "value": "下次開啟 eBooks 時生效。"
           }
         }
       }
@@ -5023,48 +5023,48 @@
         }
       }
     },
-    "Use Leaf": {
+    "Use eBooks": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用 Leaf"
+            "value": "使用 eBooks"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用 Leaf"
+            "value": "使用 eBooks"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leaf を使う"
+            "value": "eBooks を使う"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leaf 사용"
+            "value": "eBooks 사용"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utiliser Leaf"
+            "value": "Utiliser eBooks"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leaf verwenden"
+            "value": "eBooks verwenden"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usar Leaf"
+            "value": "Usar eBooks"
           }
         }
       }

@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct LeafApp: App {
+struct eBooksApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     var body: some Scene {
@@ -17,11 +17,11 @@ struct LeafApp: App {
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    // 系统偏好是「自动」时，接了鼠标会用常驻的粗滚动条；Leaf 改用细的、停下就隐藏的悬浮滚动条。
+    // 系统偏好是「自动」时，接了鼠标会用常驻的粗滚动条；eBooks 改用细的、停下就隐藏的悬浮滚动条。
     // 用户明确选了「始终」（常为辅助功能）就照用户的来
     func applicationWillFinishLaunching(_ notification: Notification) {
         if let system = class_getClassMethod(NSScroller.self, #selector(getter: NSScroller.preferredScrollerStyle)),
-           let overlay = class_getClassMethod(NSScroller.self, #selector(getter: NSScroller.leafOverlayStyle)) {
+           let overlay = class_getClassMethod(NSScroller.self, #selector(getter: NSScroller.ebooksOverlayStyle)) {
             method_exchangeImplementations(system, overlay)
         }
     }
@@ -46,7 +46,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 private extension NSScroller {
-    @objc class var leafOverlayStyle: NSScroller.Style {
+    @objc class var ebooksOverlayStyle: NSScroller.Style {
         UserDefaults.standard.string(forKey: "AppleShowScrollBars") == "Always" ? .legacy : .overlay
     }
 }

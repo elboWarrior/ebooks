@@ -425,7 +425,7 @@ export class Paginator extends HTMLElement {
     static observedAttributes = [
         'flow', 'gap', 'margin',
         'max-inline-size', 'max-block-size', 'max-column-count',
-        'max-column-count-portrait', // Leaf: 竖窗也能强制双栏（上游写死 1）
+        'max-column-count-portrait', // eBooks: 竖窗也能强制双栏（上游写死 1）
     ]
     #root = this.attachShadow({ mode: 'closed' })
     #observer = new ResizeObserver(() => this.render())
@@ -635,7 +635,7 @@ export class Paginator extends HTMLElement {
             case 'margin':
             case 'max-block-size':
             case 'max-column-count':
-            case 'max-column-count-portrait': // Leaf
+            case 'max-column-count-portrait': // eBooks
                 this.#top.style.setProperty('--_' + name, value)
                 break
             case 'max-inline-size':

@@ -16,7 +16,7 @@ jobs:
   cla:
     runs-on: ubuntu-latest
     steps:
-      - if: (github.event.comment.body == 'recheck' || github.event.comment.body == 'I have read the CLA and I agree') || github.event_name == 'pull_request_target'
+      - if: github.repository == 'chengffei/leaf' && ((github.event.comment.body == 'recheck' || github.event.comment.body == 'I have read the CLA and I agree') || github.event_name == 'pull_request_target')
         uses: contributor-assistant/github-action@v2.6.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -34,9 +34,9 @@ func render(scale: CGFloat) -> NSBitmapImageRep {
     paper.setFill(); NSRect(x: 0, y: 0, width: W, height: H).fill()
 
     // 标题
-    text("Drag Leaf to the Applications folder", font(19, .semibold), ink, x: 0, y: 34, width: W)
+    text("Drag eBooks to the Applications folder", font(19, .semibold), ink, x: 0, y: 34, width: W)
 
-    // 图标之间的箭头（图标中心 y=150，Leaf x=170，Applications x=470）
+    // 图标之间的箭头（图标中心 y=150，eBooks x=170，Applications x=470）
     let ay = H - 150
     let arrow = NSBezierPath()
     arrow.move(to: NSPoint(x: 252, y: ay)); arrow.line(to: NSPoint(x: 380, y: ay))
@@ -56,11 +56,11 @@ func render(scale: CGFloat) -> NSBitmapImageRep {
     card.setFill(); NSBezierPath(roundedRect: cardRect, xRadius: 12, yRadius: 12).fill()
     NSGraphicsContext.restoreGraphicsState()
 
-    text("Opening Leaf for the first time", font(14, .semibold), ink, x: 52, y: 272, width: 400, align: .left)
-    text("Leaf isn’t from the App Store, so macOS blocks it once. Allow it like this:", font(11.5), muted, x: 52, y: 296, width: 540, align: .left)
+    text("Opening eBooks for the first time", font(14, .semibold), ink, x: 52, y: 272, width: 400, align: .left)
+    text("eBooks isn’t from the App Store, so macOS blocks it once. Allow it like this:", font(11.5), muted, x: 52, y: 296, width: 540, align: .left)
 
     let steps = [
-        ("Open Leaf", "When the warning\nappears, click Done"),
+        ("Open eBooks", "When the warning\nappears, click Done"),
         ("Open Settings", "Go to System Settings ›\nPrivacy & Security"),
         ("Scroll to the bottom", "Click Open Anyway and\nenter your password"),
     ]

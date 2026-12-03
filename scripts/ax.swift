@@ -1,7 +1,7 @@
 import AppKit
 import ApplicationServices
 // 用法: ax.swift [selectRow]
-let app = NSRunningApplication.runningApplications(withBundleIdentifier: "com.chengffei.leaf").first!
+let app = NSRunningApplication.runningApplications(withBundleIdentifier: "studio.camille.ebooks").first!
 let root = AXUIElementCreateApplication(app.processIdentifier)
 func attr(_ e: AXUIElement, _ a: String) -> AnyObject? {
     var v: AnyObject?; AXUIElementCopyAttributeValue(e, a as CFString, &v); return v
@@ -20,7 +20,7 @@ func texts(_ e: AXUIElement) -> [String] {
 let win = (attr(root, kAXFocusedWindowAttribute) as! AXUIElement)
 let title = attr(win, kAXTitleAttribute) as? String ?? ""
 // 安全闸：只对测试书窗口动手，防止误碰用户正在读的书
-guard ProcessInfo.processInfo.environment["LEAFAX_ANY"] == "1" || title.hasPrefix("alice") || title.hasPrefix("Alice") || title.hasPrefix("吾輩は猫である") || title.hasPrefix("hongloumeng") || title.hasPrefix("紅樓夢") || title.hasPrefix("红楼梦") || title.hasPrefix("Leaf") || title.isEmpty || title == "阅读" || title == "通用" || title == "Reading" || title == "General" else { print("ABORT: focused window is \(title)"); exit(1) }
+guard ProcessInfo.processInfo.environment["LEAFAX_ANY"] == "1" || title.hasPrefix("alice") || title.hasPrefix("Alice") || title.hasPrefix("吾輩は猫である") || title.hasPrefix("hongloumeng") || title.hasPrefix("紅樓夢") || title.hasPrefix("红楼梦") || title.hasPrefix("eBooks") || title.isEmpty || title == "阅读" || title == "通用" || title == "Reading" || title == "General" else { print("ABORT: focused window is \(title)"); exit(1) }
 // clickpage = 右侧 3/4 垂直居中；clickat <x比例> <y比例> 任意位置；rightclick <x比例> <y比例> 右键
 if CommandLine.arguments.count > 1, ["clickpage", "clickat", "rightclick", "dblclick"].contains(CommandLine.arguments[1]) {
     let a = CommandLine.arguments
@@ -29,7 +29,7 @@ if CommandLine.arguments.count > 1, ["clickpage", "clickat", "rightclick", "dblc
     var p = CGPoint.zero, sz = CGSize.zero
     AXValueGetValue(pos, .cgPoint, &p); AXValueGetValue(size, .cgSize, &sz)
     let pt = CGPoint(x: p.x + sz.width * fx, y: p.y + sz.height * fy)
-    // 安全闸二：点下去的位置最上层必须是 Leaf 自己的窗口（11-02 别的窗口盖在测试窗口上，点击落到了用户的视频播放器）
+    // 安全闸二：点下去的位置最上层必须是 eBooks 自己的窗口（11-02 别的窗口盖在测试窗口上，点击落到了用户的视频播放器）
     app.activate()
     usleep(300_000)
     let wins = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
@@ -66,7 +66,7 @@ if CommandLine.arguments.count == 6, CommandLine.arguments[1] == "drag" {
         guard (w[kCGWindowLayer as String] as? Int) == 0, let b = w[kCGWindowBounds as String] as? [String: CGFloat] else { return false }
         return CGRect(x: b["X"] ?? 0, y: b["Y"] ?? 0, width: b["Width"] ?? 0, height: b["Height"] ?? 0).contains(from)
     }
-    guard (top?[kCGWindowOwnerPID as String] as? Int32) == app.processIdentifier else { print("ABORT: not Leaf at \(from)"); exit(1) }
+    guard (top?[kCGWindowOwnerPID as String] as? Int32) == app.processIdentifier else { print("ABORT: not eBooks at \(from)"); exit(1) }
     CGEvent(mouseEventSource: nil, mouseType: .leftMouseDown, mouseCursorPosition: from, mouseButton: .left)!.post(tap: .cghidEventTap)
     usleep(60_000)
     for i in 1...10 {
@@ -78,7 +78,7 @@ if CommandLine.arguments.count == 6, CommandLine.arguments[1] == "drag" {
     CGEvent(mouseEventSource: nil, mouseType: .leftMouseUp, mouseCursorPosition: to, mouseButton: .left)!.post(tap: .cghidEventTap)
     print("drag \(from) -> \(to)"); exit(0)
 }
-// key <按键码> [cmd|shift|ctrl|alt...]：给 Leaf 发快捷键（d=2）
+// key <按键码> [cmd|shift|ctrl|alt...]：给 eBooks 发快捷键（d=2）
 if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "key" {
     app.activate(); usleep(300_000)
     let code = CGKeyCode(CommandLine.arguments[2]) ?? 0
@@ -106,7 +106,7 @@ if CommandLine.arguments.count >= 4, CommandLine.arguments[1] == "resize" {
     let sz = attr(win, kAXSizeAttribute) as! AXValue; var s = CGSize.zero; AXValueGetValue(sz, .cgSize, &s)
     print("size \(s)"); exit(0)
 }
-// windowid：打印 Leaf 焦点窗口的 CGWindowID，给 screencapture -l 用
+// windowid：打印 eBooks 焦点窗口的 CGWindowID，给 screencapture -l 用
 if CommandLine.arguments.count == 2, CommandLine.arguments[1] == "windowid" {
     var num: CFTypeRef?
     AXUIElementCopyAttributeValue(win, "AXWindowNumber" as CFString, &num)

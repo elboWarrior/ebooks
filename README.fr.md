@@ -1,41 +1,8 @@
-<p align="center">
-  <img src="docs/images/icon.png" width="128" alt="Leaf">
-</p>
+# eBooks
 
-<h1 align="center">Leaf</h1>
+[Download for macOS](https://download.camille.studio/apps/ebooks/latest/macos-arm64.zip) · [Installation, updates and credits (English)](README.md)
 
-<p align="center">
-  Double-cliquez pour lire. Fermez pour partir.<br>
-  Une liseuse légère et native pour Mac. Gratuite et open source.
-</p>
-
-<p align="center">
-  <a href="https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg"><b>Télécharger</b></a> ·
-  <a href="https://chengffei.github.io/leaf/">Site web</a>
-</p>
-
-<p align="center">
-  <a href="README.md">English</a> ·
-  <a href="README.zh-Hans.md">简体中文</a> ·
-  <a href="README.zh-Hant.md">繁體中文</a> ·
-  <a href="README.ja.md">日本語</a> ·
-  <a href="README.ko.md">한국어</a> ·
-  <b>Français</b> ·
-  <a href="README.de.md">Deutsch</a> ·
-  <a href="README.es.md">Español</a>
-</p>
-
-<p align="center">
-  <img src="docs/images/reading.png" width="760" alt="Leaf en mode lecture">
-</p>
-
-## Pourquoi Leaf
-
-Un livre, une fenêtre. Double-cliquez sur un livre dans le Finder et commencez à lire. Fermez la fenêtre, et Leaf se ferme aussi.
-
-- **Pas de bibliothèque.** Rien à importer, aucune copie, aucun compte.
-- **Reprenez là où vous en étiez.** Même si vous renommez ou déplacez le fichier.
-- **Pensée pour le Mac.** Menus natifs, raccourcis, Rechercher et Traduire. Environ 5 Mo.
+eBooks is a fork of [Leaf](https://github.com/chengffei/leaf) by Felix Atelier. [GPL-3.0](LICENSE).
 
 ## Conçue pour la lecture
 
@@ -56,32 +23,6 @@ Un livre, une fenêtre. Double-cliquez sur un livre dans le Finder et commencez 
 - **Texte vertical.** Les livres japonais composés verticalement s’ouvrent ainsi, page suivante à gauche. Réglages › Mise en page › Sens d’écriture force le vertical ou l’horizontal pour n’importe quel livre.
 - **Huit langues.** Anglais, chinois simplifié, chinois traditionnel, japonais, coréen, français, allemand et espagnol.
 
-## Comparaison
-
-[Readest](https://github.com/readest/readest) en fait le plus. Apple Books est fourni avec votre Mac. Calibre est le meilleur pour gérer une collection. Leaf se contente d’ouvrir un livre. Voir la [comparaison complète](https://chengffei.github.io/leaf/#compare).
-
-## À venir
-
-- Vos réglages de police avant ceux de l’éditeur, et les fichiers TXT
-- Les vrais numéros de page, et un retour après avoir feuilleté plus loin
-- Vignettes dans le Finder, Coup d’œil et recherche Spotlight, plus tard
-
-Pas prévu : bibliothèque, boutique, compte ou synchronisation.
-
-## Installation
-
-1. Téléchargez [Leaf.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg) et faites glisser Leaf dans Applications.
-2. Leaf n’est pas notarisée par Apple, donc macOS la bloque la première fois. Ouvrez-la et cliquez sur **Terminé**. Allez ensuite dans **Réglages Système › Confidentialité et sécurité**, faites défiler vers le bas et cliquez sur **Ouvrir quand même**.
-
-Ou avec Homebrew :
-
-```sh
-brew tap chengffei/tap
-brew trust chengffei/tap
-brew install --cask leaf
-```
-
-Nécessite macOS 15 ou une version ultérieure.
 
 ## Raccourcis
 
@@ -98,31 +39,3 @@ Nécessite macOS 15 ou une version ultérieure.
 | Signet | `⌘D` |
 | Notes | `⇧⌘N` |
 | Rechercher | `⌃⌘D` |
-
-## Compiler depuis les sources
-
-Nécessite Xcode 26 et [XcodeGen](https://github.com/yonaskolb/XcodeGen).
-
-```sh
-xcodegen generate
-./scripts/install.sh      # compiler et installer dans /Applications
-./scripts/make-dmg.sh     # créer un DMG dans ~/Downloads
-```
-
-Les notes d’architecture et les pièges connus sont dans [DEVELOPMENT.md](DEVELOPMENT.md) (en chinois).
-
-## Crédits
-
-Rendu et analyse des formats par [foliate-js](https://github.com/johnfactotum/foliate-js) (MIT). Les livres d’exemple de `TestBooks/` proviennent du [Projet Gutenberg](https://www.gutenberg.org/) et sont dans le domaine public.
-
-## Contribuer
-
-Les contributions sont les bienvenues. Pour contribuer du code, vous devez accepter le [contrat de licence des contributeurs](CLA.md).
-
-## Licence
-
-[GPL-3.0](LICENSE). foliate-js conserve sa licence MIT dans `Web/foliate/LICENSE`.
-
----
-
-<sub>Made by Felix Atelier</sub>

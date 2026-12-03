@@ -1,41 +1,8 @@
-<p align="center">
-  <img src="docs/images/icon.png" width="128" alt="Leaf">
-</p>
+# eBooks
 
-<h1 align="center">Leaf</h1>
+[Download for macOS](https://download.camille.studio/apps/ebooks/latest/macos-arm64.zip) · [Installation, updates and credits (English)](README.md)
 
-<p align="center">
-  ダブルクリックで読む。閉じたら終わり。<br>
-  小さくてネイティブな Mac 用電子書籍リーダー。無料でオープンソース。
-</p>
-
-<p align="center">
-  <a href="https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg"><b>ダウンロード</b></a> ·
-  <a href="https://chengffei.github.io/leaf/">Web サイト</a>
-</p>
-
-<p align="center">
-  <a href="README.md">English</a> ·
-  <a href="README.zh-Hans.md">简体中文</a> ·
-  <a href="README.zh-Hant.md">繁體中文</a> ·
-  <b>日本語</b> ·
-  <a href="README.ko.md">한국어</a> ·
-  <a href="README.fr.md">Français</a> ·
-  <a href="README.de.md">Deutsch</a> ·
-  <a href="README.es.md">Español</a>
-</p>
-
-<p align="center">
-  <img src="docs/images/reading.png" width="760" alt="Leaf の読書画面">
-</p>
-
-## Leaf について
-
-1 冊に 1 つのウインドウ。Finder で本をダブルクリックすれば、すぐに読めます。ウインドウを閉じると Leaf は終了します。
-
-- **ライブラリなし。** 読み込みもコピーも、アカウントも不要です。
-- **続きから読める。** ファイル名を変えても、場所を移しても大丈夫です。
-- **Mac になじむ。** 標準のメニュー、ショートカット、調べる、翻訳に対応。約 5 MB です。
+eBooks is a fork of [Leaf](https://github.com/chengffei/leaf) by Felix Atelier. [GPL-3.0](LICENSE).
 
 ## 読むためのデザイン
 
@@ -56,32 +23,6 @@
 - **縦書き。** 縦書きの本はそのまま縦書きで開き、次のページは左側。設定の「レイアウト › 組み方向」で、どの本も縦書きや横書きに固定できます。
 - **8 つの言語。** 英語、簡体字中国語、繁体字中国語、日本語、韓国語、フランス語、ドイツ語、スペイン語。
 
-## ほかのアプリとの比較
-
-[Readest](https://github.com/readest/readest) は機能がいちばん豊富です。Apple Books は Mac に最初から入っています。Calibre は蔵書の管理が得意です。Leaf は本を開くことだけに集中しています。詳しくは[比較表](https://chengffei.github.io/leaf/#compare)をご覧ください。
-
-## 今後の予定
-
-- 出版社のスタイルより自分のフォント設定を優先、TXT に対応
-- 実ページ番号と、先を読んだあとに元の位置へ戻る手段
-- Finder のサムネール、クイックルック、Spotlight 検索はその後
-
-予定していないもの：ライブラリ、ストア、アカウント、同期。
-
-## インストール
-
-1. [Leaf.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg) をダウンロードし、Leaf を「アプリケーション」にドラッグします。
-2. Leaf は Apple の公証を受けていないため、初回は macOS にブロックされます。一度開いて「完了」をクリックし、「システム設定 › プライバシーとセキュリティ」を下までスクロールして「このまま開く」をクリックしてください。
-
-Homebrew でも入れられます：
-
-```sh
-brew tap chengffei/tap
-brew trust chengffei/tap
-brew install --cask leaf
-```
-
-macOS 15 以降が必要です。
 
 ## ショートカット
 
@@ -98,31 +39,3 @@ macOS 15 以降が必要です。
 | ブックマーク | `⌘D` |
 | メモ | `⇧⌘N` |
 | 調べる | `⌃⌘D` |
-
-## ソースからビルド
-
-Xcode 26 と [XcodeGen](https://github.com/yonaskolb/XcodeGen) が必要です。
-
-```sh
-xcodegen generate
-./scripts/install.sh      # ビルドして /Applications にインストール
-./scripts/make-dmg.sh     # ~/Downloads に DMG を作成
-```
-
-設計と既知の落とし穴は [DEVELOPMENT.md](DEVELOPMENT.md)（中国語）にまとめています。
-
-## クレジット
-
-描画とフォーマット解析は [foliate-js](https://github.com/johnfactotum/foliate-js)（MIT）によるものです。`TestBooks/` のサンプル本は [Project Gutenberg](https://www.gutenberg.org/) のパブリックドメイン作品です。
-
-## コントリビュート
-
-コントリビュートを歓迎します。コードを送るには[コントリビューター・ライセンス契約](CLA.md)への同意が必要です。
-
-## ライセンス
-
-[GPL-3.0](LICENSE)。foliate-js は MIT ライセンスのままです（`Web/foliate/LICENSE`）。
-
----
-
-<sub>Made by Felix Atelier</sub>

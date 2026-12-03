@@ -103,14 +103,14 @@ struct BookWindow: View {
     }
 }
 
-/// 双击 EPUB 默认进「图书」，「双击就读」就落空了。第一次在 Leaf 里读 EPUB 时问一次，以后不再问
+/// 双击 EPUB 默认进「图书」，「双击就读」就落空了。第一次在 eBooks 里读 EPUB 时问一次，以后不再问
 @MainActor
 enum DefaultReader {
     private static let askedKey = "askedDefaultEPUB"
 
     static var shouldAsk: Bool {
         #if DEBUG
-        if UserDefaults.standard.bool(forKey: "LeafForceDefaultPrompt") { return true } // 测试用
+        if UserDefaults.standard.bool(forKey: "eBooksForceDefaultPrompt") { return true } // 测试用
         #endif
         guard !UserDefaults.standard.bool(forKey: askedKey) else { return false }
         guard let app = NSWorkspace.shared.urlForApplication(toOpen: .epub) else { return true }
@@ -131,11 +131,11 @@ struct DefaultReaderPrompt: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Text("Open EPUB books in Leaf when you double-click them?")
+            Text("Open EPUB books in eBooks when you double-click them?")
                 .font(.callout)
             Button("Not Now", action: dismiss)
                 .controlSize(.small)
-            Button("Use Leaf") {
+            Button("Use eBooks") {
                 dismiss()
                 Task { await DefaultReader.makeDefault() }
             }
@@ -494,9 +494,14 @@ struct WindowChrome: NSViewRepresentable {
 }
 
 struct ReaderCommands: Commands {
+    @StateObject private var updater = AppUpdater()
     @FocusedValue(\.reader) private var reader
 
     var body: some Commands {
+        CommandGroup(after: .appInfo) {
+            Button("Check for Updates…") { Task { await updater.check() } }
+                .disabled(updater.busy)
+        }
         // 侧栏只有目录这一种用途，不再挂系统的「显示边栏」，免得两个菜单项管同一件事
         CommandGroup(before: .toolbar) {
             Button(reader?.showsTOC == true && reader?.panelTab == .toc ? "Hide Contents" : "Show Contents") {

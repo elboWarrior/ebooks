@@ -1,128 +1,55 @@
-<p align="center">
-  <img src="docs/images/icon.png" width="128" alt="Leaf">
-</p>
+# eBooks
 
-<h1 align="center">Leaf</h1>
+eBooks opens a book from Finder and remembers your page when you close it. Your files stay where you put them. This macOS reader is a fork of [Leaf](https://github.com/chengffei/leaf), originally written by Felix Atelier.
 
-<p align="center">
-  Double-click to read. Close to leave.<br>
-  A small, native e-book reader for Mac. Free and open source.
-</p>
+[Download eBooks for Apple silicon](https://download.camille.studio/apps/ebooks/latest/macos-arm64.zip). Requires macOS 15 or later. Unzip the download and drag eBooks to Applications. This build is ad-hoc signed. If macOS asks for approval on first launch, use **Open Anyway** in System Settings under Privacy & Security.
 
-<p align="center">
-  <a href="https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg"><b>Download</b></a> ·
-  <a href="https://chengffei.github.io/leaf/">Website</a>
-</p>
+![Two-column view of chapter four of Alice’s Adventures in Wonderland](docs/images/reading.png)
 
-<p align="center">
-  <b>English</b> ·
-  <a href="README.zh-Hans.md">简体中文</a> ·
-  <a href="README.zh-Hant.md">繁體中文</a> ·
-  <a href="README.ja.md">日本語</a> ·
-  <a href="README.ko.md">한국어</a> ·
-  <a href="README.fr.md">Français</a> ·
-  <a href="README.de.md">Deutsch</a> ·
-  <a href="README.es.md">Español</a>
-</p>
+## Reading
 
-<p align="center">
-  <img src="docs/images/reading.png" width="760" alt="Leaf reading view">
-</p>
+Open an EPUB, DRM-free MOBI or AZW3, PDF, FB2, or CBZ with eBooks. PDF pages keep their original layout. In reflowable books, the **Aa** button lets you change the typeface, spacing, margins, or column count. Literata comes with the app. You can also use a font installed on your Mac. Japanese books with vertical text open in their original reading direction.
 
-## Why Leaf
+Click the chapter name at the foot of the page to open the contents. The panel floats over the book so the text stays in place. Click the percentage on the other side to see your location or estimated reading time.
 
-One book, one window. Double-click a book in Finder and start reading. Close the window and Leaf quits.
+![The contents panel open at “The Rabbit Sends in a Little Bill”](docs/images/toc.png)
 
-- **No library.** Nothing to import, nothing copied, no account.
-- **Picks up where you left off.** Even if you rename or move the file.
-- **At home on your Mac.** Native menus, shortcuts, Look Up and Translate. About 5 MB.
+| To | Shortcut |
+| --- | --- |
+| Turn the page | Left or right arrow, Space, or a trackpad swipe |
+| Open the contents | ⌘T |
+| Search the book | ⌘F, then ⌘G for the next match |
+| Jump to a location | ⌘L |
+| Return after following a footnote | ⌘[ |
+| Change text size | ⌘+ or ⌘−, then ⌘0 to reset |
+| Bookmark the page | ⌘D |
+| Show notes and highlights | ⇧⌘N |
+| Look up a selected word | ⌃⌘D |
 
-## Made for reading
+Select a passage to highlight it or attach a note. You can export your annotations as Markdown or Kindle My Clippings text.
 
-- **Six formats.** EPUB, MOBI, AZW3, PDF, FB2 and CBZ open as they are. MOBI and AZW3 must be DRM-free. PDFs keep their original layout.
-- **Type, your way.** Any font, with Literata built in. Size from 80 to 200 percent, five weights, and your choice of spacing, margins and alignment.
-- **Presets.** Compact, Standard, Large, Low Vision and E-ink. Save your own, too.
-- **Themes.** Paper, Sepia, E-ink and Dark, or follow the system.
-- **Time left.** Click the bottom-right corner to see percent, location, or time left in the chapter or book, based on how fast you read.
-- **Footnotes in place.** Click a marker and the note appears right there. Press `⌘[` to go back after any jump.
-- **Find and go to.** `⌘F` lists matches by chapter. `⌘L` takes you to any percent or location.
-- **Contents that float.** `⌘T` opens them over the page, so the text never reflows.
-- **Layout.** Set the text width, read in one or two columns, and click the edges of the page to turn it.
-- **Pictures.** Double-click any image to see it full size.
-- **Highlights and notes.** Select text to highlight it in one of four colors and add a note. `⌘D` bookmarks the page. The Notes panel (`⇧⌘N`) lists everything by chapter.
-- **Export.** Save your notes as Markdown, or in Kindle’s My Clippings format for Readwise and Obsidian.
-- **Look up in one step.** Select a word and press `⌃⌘D`, or use the bar that appears above the selection.
-- **About the book.** The description from the book’s metadata, at the top of the panel.
-- **Vertical text.** Japanese books set for vertical writing open that way, with the next page on the left. Settings › Layout › Writing Direction can force vertical or horizontal for any book.
-- **Eight languages.** English, Simplified Chinese, Traditional Chinese, Japanese, Korean, French, German and Spanish.
+## Updates and connections
 
-## How it compares
+Books, fonts, and reading progress stay on your Mac. The reader blocks remote resources embedded in EPUB pages. Clicking a web or email link opens your default browser or mail app.
 
-[Readest](https://github.com/readest/readest) does the most. Apple Books comes with your Mac. Calibre is best at managing a collection. Leaf just opens a book. See the [full comparison](https://chengffei.github.io/leaf/#compare).
-
-## What's next
-
-- Your font settings over the publisher’s, and TXT files
-- Real page numbers, and a way back after flipping ahead
-- Finder thumbnails, Quick Look and Spotlight search, later
-
-Not planned: a library, a store, an account or sync.
-
-## Install
-
-1. Download [Leaf.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg) and drag Leaf to Applications.
-2. Leaf isn't notarized by Apple, so macOS blocks it the first time. Open it and click **Done**. Then go to **System Settings › Privacy & Security**, scroll down and click **Open Anyway**.
-
-Or with Homebrew:
-
-```sh
-brew tap chengffei/tap
-brew trust chengffei/tap
-brew install --cask leaf
-```
-
-Requires macOS 15 or later.
-
-## Shortcuts
-
-| Action | Keys |
-|---|---|
-| Turn the page | `←` `→`, Space, or swipe on the trackpad |
-| Contents | `⌘T` or `T`, or click the chapter name at the bottom left |
-| Text size | `⌘=` larger, `⌘-` smaller, `⌘0` actual size |
-| Find | `⌘F`, then `⌘G` next and `⇧⌘G` previous |
-| Go to | `⌘L` |
-| Size and theme | `Aa` at the top right, or right-click the page |
-| Settings | `⌘,` |
-| Highlight | Select text, then pick a color |
-| Bookmark | `⌘D` |
-| Notes | `⇧⌘N` |
-| Look Up | `⌃⌘D` |
+Choose **eBooks > Check for Updates** to contact `download.camille.studio`. If a newer build is available, choose **Update** and select the folder containing the installed app. eBooks checks the download’s SHA-256 digest and the replacement app’s signature, identity, and version before swapping the two copies. Reopen eBooks after the update. There is no scheduled check.
 
 ## Build from source
 
-Requires Xcode 26 and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+Install Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen). From the repository root, run
 
 ```sh
 xcodegen generate
-./scripts/install.sh      # build and install to /Applications
-./scripts/make-dmg.sh     # package a DMG into ~/Downloads
+xcodebuild -project eBooks.xcodeproj -scheme eBooks -configuration Release \
+  -derivedDataPath .build/DerivedData build
 ```
 
-Architecture notes and known pitfalls are in [DEVELOPMENT.md](DEVELOPMENT.md) (in Chinese).
+The app is in `.build/DerivedData/Build/Products/Release/eBooks.app`.
 
-## Credits
+## License and credits
 
-Rendering and format parsing by [foliate-js](https://github.com/johnfactotum/foliate-js) (MIT). Sample books in `TestBooks/` come from [Project Gutenberg](https://www.gutenberg.org/) and are in the public domain.
+eBooks is maintained by Camille Studio under the [GNU General Public License, version 3](LICENSE). Felix Atelier and the Leaf contributors wrote the original reader. The English screenshots show the reading and contents views from Leaf. The sample books come from [Project Gutenberg](https://www.gutenberg.org/).
 
-## Contributing
-
-Contributions are welcome. Code contributions require agreeing to the [Contributor License Agreement](CLA.md).
-
-## License
-
-[GPL-3.0](LICENSE). foliate-js keeps its MIT license in `Web/foliate/LICENSE`.
-
----
-
-<sub>Made by Felix Atelier</sub>
+- [foliate-js](https://github.com/johnfactotum/foliate-js) by John Factotum handles ebook parsing and layout ([MIT](Web/foliate/LICENSE)).
+- [zip.js](https://github.com/gildas-lormeau/zip.js) by Gildas Lormeau and [fflate](https://github.com/101arrowz/fflate) by Arjun Barrett handle compressed archives ([BSD-3-Clause](Web/foliate/vendor/zip-LICENSE.txt), [MIT](Web/foliate/vendor/fflate-LICENSE.txt)).
+- The Literata Project Authors provide the bundled [Literata typeface](Web/fonts/Literata-OFL.txt) under the SIL Open Font License 1.1.

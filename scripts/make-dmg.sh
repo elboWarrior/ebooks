@@ -1,17 +1,17 @@
 #!/bin/sh
-# 打 DMG：定制窗口（背景图上画安装与首次打开指引）+ Leaf.app + Applications 快捷方式。
+# 打 DMG：定制窗口（背景图上画安装与首次打开指引）+ eBooks.app + Applications 快捷方式。
 # 默认输出到 ~/Downloads。首次运行时系统可能询问是否允许控制「访达」，需允许。
 set -e
 cd "$(dirname "$0")/.."
 
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild \
-  -project Leaf.xcodeproj -scheme Leaf -configuration Release \
+  -project eBooks.xcodeproj -scheme eBooks -configuration Release \
   -derivedDataPath .build/DerivedData build -quiet 2>/dev/null
 
-APP=.build/DerivedData/Build/Products/Release/Leaf.app
+APP=.build/DerivedData/Build/Products/Release/eBooks.app
 VERSION=$(plutil -extract CFBundleShortVersionString raw "$APP/Contents/Info.plist")
-VOLNAME="Leaf $VERSION"
-OUT="${1:-$HOME/Downloads}/Leaf-$VERSION.dmg"
+VOLNAME="eBooks $VERSION"
+OUT="${1:-$HOME/Downloads}/eBooks-$VERSION.dmg"
 WORK=.build/dmg
 RW="$WORK/rw.dmg"
 
@@ -41,7 +41,7 @@ tell application "Finder"
     set icon size of opts to 96
     set text size of opts to 13
     set background picture of opts to file ".background:bg.tiff"
-    set position of item "Leaf.app" of container window to {170, 150}
+    set position of item "eBooks.app" of container window to {170, 150}
     set position of item "Applications" of container window to {470, 150}
     update without registering applications
     delay 1

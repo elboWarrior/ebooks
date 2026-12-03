@@ -1,41 +1,8 @@
-<p align="center">
-  <img src="docs/images/icon.png" width="128" alt="Leaf">
-</p>
+# eBooks
 
-<h1 align="center">Leaf</h1>
+[Download for macOS](https://download.camille.studio/apps/ebooks/latest/macos-arm64.zip) · [Installation, updates and credits (English)](README.md)
 
-<p align="center">
-  按兩下就讀，關掉就走。<br>
-  小巧的原生 Mac 電子書閱讀器，免費開源。
-</p>
-
-<p align="center">
-  <a href="https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg"><b>下載</b></a> ·
-  <a href="https://chengffei.github.io/leaf/">網站</a>
-</p>
-
-<p align="center">
-  <a href="README.md">English</a> ·
-  <a href="README.zh-Hans.md">简体中文</a> ·
-  <b>繁體中文</b> ·
-  <a href="README.ja.md">日本語</a> ·
-  <a href="README.ko.md">한국어</a> ·
-  <a href="README.fr.md">Français</a> ·
-  <a href="README.de.md">Deutsch</a> ·
-  <a href="README.es.md">Español</a>
-</p>
-
-<p align="center">
-  <img src="docs/images/reading.png" width="760" alt="Leaf 閱讀畫面">
-</p>
-
-## 為什麼是 Leaf
-
-一本書，一個視窗。在 Finder 裡按兩下就開始讀，關掉視窗，Leaf 就結束。
-
-- **沒有書庫。** 不必匯入，不拷貝檔案，也不需要帳號。
-- **從上次讀到的地方繼續。** 檔案改名或搬移也一樣。
-- **道地的 Mac App。** 系統選單、快速鍵、查詢與翻譯都在。約 5 MB。
+eBooks is a fork of [Leaf](https://github.com/chengffei/leaf) by Felix Atelier. [GPL-3.0](LICENSE).
 
 ## 為閱讀而設計
 
@@ -56,32 +23,6 @@
 - **直排。** 原書直排的日文書打開就是直排，左邊是下一頁。設定「版面 › 排版方向」可以把任何書強制直排或橫排。
 - **8 種語言。** 英文、簡體中文、繁體中文、日文、韓文、法文、德文、西班牙文。
 
-## 比較
-
-[Readest](https://github.com/readest/readest) 功能最多，Apple 書籍隨 Mac 內建，Calibre 最會管理藏書。Leaf 只負責打開一本書。完整比較請見[網站](https://chengffei.github.io/leaf/#compare)。
-
-## 接下來
-
-- 字體設定優先於出版社樣式，支援 TXT
-- 真實頁碼，翻去看了別處能一鍵回來
-- Finder 封面縮圖、快速查看、Spotlight 搜尋，之後再做
-
-不做：書庫、書店、帳號、同步。
-
-## 安裝
-
-1. 下載 [Leaf.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg)，把 Leaf 拖進「應用程式」。
-2. Leaf 沒有經過 Apple 公證，第一次打開會被系統擋下。先打開它並按「完成」，再到「系統設定 › 隱私權與安全性」，捲到底部按「強制打開」。
-
-也可以用 Homebrew：
-
-```sh
-brew tap chengffei/tap
-brew trust chengffei/tap
-brew install --cask leaf
-```
-
-需要 macOS 15 或以上版本。
 
 ## 快速鍵
 
@@ -98,31 +39,3 @@ brew install --cask leaf
 | 書籤 | `⌘D` |
 | 標註 | `⇧⌘N` |
 | 查詢 | `⌃⌘D` |
-
-## 從原始碼建置
-
-需要 Xcode 26 和 [XcodeGen](https://github.com/yonaskolb/XcodeGen)。
-
-```sh
-xcodegen generate
-./scripts/install.sh      # 建置並安裝到 /Applications
-./scripts/make-dmg.sh     # 打包 DMG 到 ~/Downloads
-```
-
-架構說明和已知問題見 [DEVELOPMENT.md](DEVELOPMENT.md)（簡體中文）。
-
-## 致謝
-
-排版與格式解析由 [foliate-js](https://github.com/johnfactotum/foliate-js)（MIT）完成。`TestBooks/` 中的範例書來自 [Project Gutenberg](https://www.gutenberg.org/)，屬於公有領域。
-
-## 參與貢獻
-
-歡迎貢獻。提交程式碼前需要同意[貢獻者授權協議](CLA.md)。
-
-## 授權
-
-[GPL-3.0](LICENSE)。foliate-js 仍依 MIT 授權，見 `Web/foliate/LICENSE`。
-
----
-
-<sub>Made by Felix Atelier</sub>

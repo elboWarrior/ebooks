@@ -1,6 +1,6 @@
-// 文档图标：白页加折角，左下压一枚 Leaf 绿徽章（Word 那种做法），右下写格式名。
+// 文档图标：白页加折角，左下压一枚 eBooks 绿徽章（Word 那种做法），右下写格式名。
 // 用法：cd scripts/docicons && swiftc -O gen.swift -o /tmp/gen && /tmp/gen PDF EPUB KINDLE
-//      然后 iconutil -c icns PDF.iconset -o ../../Leaf/PDFDocument.icns（EPUB、KINDLE 同理，KINDLE 存成 KindleDocument.icns）
+//      然后 iconutil -c icns PDF.iconset -o ../../eBooks/PDFDocument.icns（EPUB、KINDLE 同理，KINDLE 存成 KindleDocument.icns）
 // 16 和 32 像素只画页面和徽章：线条与文字在这个尺寸只会糊成一片
 import AppKit
 
@@ -72,14 +72,14 @@ func render(px: Int, label: String) -> NSBitmapImageRep {
   g.restoreGState()
 
   // 叶子：用图标原稿的路径（1024 画布，y 向下），缩进徽章，白色
-  let leaf = CGMutablePath()
+  let ebooks = CGMutablePath()
   let k = bw / 1024 * 1.25, ox = bx + bw / 2 - 512 * k, oy = by + bw / 2 - 512 * k
   func P(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: ox + x * k, y: oy + (1024 - y) * k) }
-  leaf.move(to: P(292, 732))
-  leaf.addCurve(to: P(744, 280), control1: P(292, 470), control2: P(470, 292))
-  leaf.addCurve(to: P(292, 732), control1: P(732, 554), control2: P(554, 732))
-  leaf.closeSubpath()
-  g.addPath(leaf); g.setFillColor(NSColor.white.cgColor); g.fillPath()
+  ebooks.move(to: P(292, 732))
+  ebooks.addCurve(to: P(744, 280), control1: P(292, 470), control2: P(470, 292))
+  ebooks.addCurve(to: P(292, 732), control1: P(732, 554), control2: P(554, 732))
+  ebooks.closeSubpath()
+  g.addPath(ebooks); g.setFillColor(NSColor.white.cgColor); g.fillPath()
   if px >= 64 {
     g.move(to: P(300, 724)); g.addLine(to: P(600, 424))
     g.setStrokeColor(NSColor(srgbRed: 0x3c/255, green: 0x8a/255, blue: 0x63/255, alpha: 1).cgColor)

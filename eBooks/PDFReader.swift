@@ -57,7 +57,7 @@ final class ThemedPage: PDFPage {
 
 @MainActor
 final class PDFController: NSObject, PDFDocumentDelegate {
-    let view = LeafPDFView()
+    let view = eBooksPDFView()
     private let document: PDFDocument?
     private let bookID: String
     private weak var model: ReaderModel?
@@ -325,7 +325,7 @@ final class PDFController: NSObject, PDFDocumentDelegate {
 }
 
 /// PDFView 小改：外观变化回调（跟随系统主题），右键菜单换成阅读器自己的
-final class LeafPDFView: PDFView {
+final class eBooksPDFView: PDFView {
     weak var model: ReaderModel?
     var onAppearanceChange: () -> Void = {}
 

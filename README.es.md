@@ -1,41 +1,8 @@
-<p align="center">
-  <img src="docs/images/icon.png" width="128" alt="Leaf">
-</p>
+# eBooks
 
-<h1 align="center">Leaf</h1>
+[Download for macOS](https://download.camille.studio/apps/ebooks/latest/macos-arm64.zip) · [Installation, updates and credits (English)](README.md)
 
-<p align="center">
-  Doble clic para leer. Cierra y listo.<br>
-  Un lector de libros electrónicos ligero y nativo para Mac. Gratis y de código abierto.
-</p>
-
-<p align="center">
-  <a href="https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg"><b>Descargar</b></a> ·
-  <a href="https://chengffei.github.io/leaf/">Sitio web</a>
-</p>
-
-<p align="center">
-  <a href="README.md">English</a> ·
-  <a href="README.zh-Hans.md">简体中文</a> ·
-  <a href="README.zh-Hant.md">繁體中文</a> ·
-  <a href="README.ja.md">日本語</a> ·
-  <a href="README.ko.md">한국어</a> ·
-  <a href="README.fr.md">Français</a> ·
-  <a href="README.de.md">Deutsch</a> ·
-  <b>Español</b>
-</p>
-
-<p align="center">
-  <img src="docs/images/reading.png" width="760" alt="Leaf en modo lectura">
-</p>
-
-## Por qué Leaf
-
-Un libro, una ventana. Haz doble clic en un libro en el Finder y empieza a leer. Cierra la ventana y Leaf se cierra.
-
-- **Sin biblioteca.** Nada que importar, nada que copiar, sin cuenta.
-- **Sigue donde lo dejaste.** Aunque cambies el nombre del archivo o lo muevas.
-- **Como en casa en tu Mac.** Menús nativos, atajos de teclado, Consultar y Traducir. Unos 5 MB.
+eBooks is a fork of [Leaf](https://github.com/chengffei/leaf) by Felix Atelier. [GPL-3.0](LICENSE).
 
 ## Pensado para leer
 
@@ -56,32 +23,6 @@ Un libro, una ventana. Haz doble clic en un libro en el Finder y empieza a leer.
 - **Texto vertical.** Los libros japoneses compuestos en vertical se abren así, con la página siguiente a la izquierda. Ajustes › Diseño › Dirección del texto fuerza vertical u horizontal en cualquier libro.
 - **Ocho idiomas.** Inglés, chino simplificado, chino tradicional, japonés, coreano, francés, alemán y español.
 
-## Comparativa
-
-[Readest](https://github.com/readest/readest) es el más completo. Apple Books viene con tu Mac. Calibre es el mejor para gestionar una colección. Leaf solo abre un libro. Consulta la [comparativa completa](https://chengffei.github.io/leaf/#compare).
-
-## Próximamente
-
-- Tus ajustes de fuente por encima de los del editor, y archivos TXT
-- Números de página reales y una forma de volver tras hojear más adelante
-- Miniaturas en el Finder, Vista Rápida y búsqueda con Spotlight, más adelante
-
-No está previsto: biblioteca, tienda, cuenta ni sincronización.
-
-## Instalación
-
-1. Descarga [Leaf.dmg](https://github.com/chengffei/leaf/releases/latest/download/Leaf.dmg) y arrastra Leaf a Aplicaciones.
-2. Leaf no está notarizada por Apple, así que macOS la bloquea la primera vez. Ábrela y haz clic en **OK**. Después ve a **Ajustes del Sistema › Privacidad y seguridad**, desplázate hacia abajo y haz clic en **Abrir igualmente**.
-
-O con Homebrew:
-
-```sh
-brew tap chengffei/tap
-brew trust chengffei/tap
-brew install --cask leaf
-```
-
-Requiere macOS 15 o posterior.
 
 ## Atajos de teclado
 
@@ -98,31 +39,3 @@ Requiere macOS 15 o posterior.
 | Marcador | `⌘D` |
 | Notas | `⇧⌘N` |
 | Consultar | `⌃⌘D` |
-
-## Compilar desde el código fuente
-
-Requiere Xcode 26 y [XcodeGen](https://github.com/yonaskolb/XcodeGen).
-
-```sh
-xcodegen generate
-./scripts/install.sh      # compilar e instalar en /Applications
-./scripts/make-dmg.sh     # crear un DMG en ~/Downloads
-```
-
-Las notas de arquitectura y los problemas conocidos están en [DEVELOPMENT.md](DEVELOPMENT.md) (en chino).
-
-## Créditos
-
-Renderizado y análisis de formatos con [foliate-js](https://github.com/johnfactotum/foliate-js) (MIT). Los libros de ejemplo de `TestBooks/` provienen del [Proyecto Gutenberg](https://www.gutenberg.org/) y son de dominio público.
-
-## Contribuir
-
-Las contribuciones son bienvenidas. Para contribuir con código hay que aceptar el [acuerdo de licencia para colaboradores](CLA.md).
-
-## Licencia
-
-[GPL-3.0](LICENSE). foliate-js mantiene su licencia MIT en `Web/foliate/LICENSE`.
-
----
-
-<sub>Made by Felix Atelier</sub>

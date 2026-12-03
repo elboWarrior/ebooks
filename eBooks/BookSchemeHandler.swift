@@ -2,10 +2,10 @@ import Foundation
 import UniformTypeIdentifiers
 import WebKit
 
-/// `leaf://app/…` 读 bundle 里的 Web 目录，`leaf://app/book`（可带扩展名，如 `book.cbz`）给出当前这本书的字节（同源，fetch 才不被拦）。
+/// `ebooks://app/…` 读 bundle 里的 Web 目录，`ebooks://app/book`（可带扩展名，如 `book.cbz`）给出当前这本书的字节（同源，fetch 才不被拦）。
 @MainActor
 final class BookSchemeHandler: NSObject, WKURLSchemeHandler {
-    static let scheme = "leaf"
+    static let scheme = "ebooks"
 
     private let book: Data
     private let webRoot = Bundle.main.resourceURL!.appendingPathComponent("Web", isDirectory: true)

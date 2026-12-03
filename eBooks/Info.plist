@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Leaf</string>
+	<string>eBooks</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -47,8 +47,8 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>com.chengffei.leaf.mobi</string>
-				<string>com.chengffei.leaf.azw3</string>
+				<string>studio.camille.ebooks.mobi</string>
+				<string>studio.camille.ebooks.azw3</string>
 			</array>
 		</dict>
 		<dict>
@@ -78,8 +78,8 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>com.chengffei.leaf.fb2</string>
-				<string>com.chengffei.leaf.fbz</string>
+				<string>studio.camille.ebooks.fb2</string>
+				<string>studio.camille.ebooks.fbz</string>
 			</array>
 		</dict>
 		<dict>
@@ -93,7 +93,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>com.chengffei.leaf.cbz</string>
+				<string>studio.camille.ebooks.cbz</string>
 			</array>
 		</dict>
 	</array>
@@ -104,19 +104,19 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Leaf</string>
+	<string>eBooks</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.5.1</string>
+	<string>0.5.2</string>
 	<key>CFBundleVersion</key>
-	<string>15</string>
+	<string>16</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.books</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>15.0</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>© 2026 Felix Atelier</string>
+	<string>Fork of Leaf by Felix Atelier. eBooks modifications © 2026 Camille Studio. GPL-3.0.</string>
 	<key>UTImportedTypeDeclarations</key>
 	<array>
 		<dict>
@@ -128,7 +128,7 @@
 			<key>UTTypeDescription</key>
 			<string>Mobipocket Book</string>
 			<key>UTTypeIdentifier</key>
-			<string>com.chengffei.leaf.mobi</string>
+			<string>studio.camille.ebooks.mobi</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
@@ -151,7 +151,7 @@
 			<key>UTTypeDescription</key>
 			<string>Kindle KF8 Book</string>
 			<key>UTTypeIdentifier</key>
-			<string>com.chengffei.leaf.azw3</string>
+			<string>studio.camille.ebooks.azw3</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
@@ -174,7 +174,7 @@
 			<key>UTTypeDescription</key>
 			<string>FictionBook</string>
 			<key>UTTypeIdentifier</key>
-			<string>com.chengffei.leaf.fb2</string>
+			<string>studio.camille.ebooks.fb2</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
@@ -196,7 +196,7 @@
 			<key>UTTypeDescription</key>
 			<string>Zipped FictionBook</string>
 			<key>UTTypeIdentifier</key>
-			<string>com.chengffei.leaf.fbz</string>
+			<string>studio.camille.ebooks.fbz</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
@@ -218,7 +218,7 @@
 			<key>UTTypeDescription</key>
 			<string>Comic Book Archive</string>
 			<key>UTTypeIdentifier</key>
-			<string>com.chengffei.leaf.cbz</string>
+			<string>studio.camille.ebooks.cbz</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>

@@ -1,4 +1,6 @@
-# Contributor License Agreement
+# Upstream Leaf Contributor License Agreement
+
+This agreement and its historical signatures belong to the upstream Leaf project. Contributions to the eBooks fork are licensed under GPL-3.0.
 
 Thank you for contributing. This agreement keeps the project's licensing flexible.
 It is based on the Apache Software Foundation Individual CLA.

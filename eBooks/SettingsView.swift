@@ -1,7 +1,7 @@
 import SwiftUI
 import WebKit
 
-/// 「Leaf › 设置… ⌘,」：全部阅读偏好，改动即时生效
+/// 「eBooks › 设置… ⌘,」：全部阅读偏好，改动即时生效
 /// 分两页：阅读（由整体到局部：预设 → 外观 → 文字 → 间距 → 版式）、通用（语言）
 struct SettingsView: View {
     var body: some View {
@@ -126,7 +126,7 @@ private struct GeneralSettings: View {
                     LabeledContent {
                         Button("Reopen Now") { settings.relaunch() }
                     } label: {
-                        Text("Takes effect the next time Leaf opens.").foregroundStyle(.secondary)
+                        Text("Takes effect the next time eBooks opens.").foregroundStyle(.secondary)
                     }
                 }
             }
@@ -139,7 +139,7 @@ private struct GeneralSettings: View {
                     if historyCount == 0 {
                         Text("No reading history.")
                     } else {
-                        Text("Leaf remembers your place in \(historyCount) books.")
+                        Text("eBooks remembers your place in \(historyCount) books.")
                     }
                 }
                 LabeledContent {
@@ -173,7 +173,7 @@ private struct GeneralSettings: View {
             Button("Clear", role: .destructive) { clearHistory() }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Leaf will forget where you stopped in every book and how fast you read. Your books stay as they are.")
+            Text("eBooks will forget where you stopped in every book and how fast you read. Your books stay as they are.")
         }
     }
 
@@ -189,8 +189,8 @@ private struct GeneralSettings: View {
 }
 
 extension Notification.Name {
-    static let readingHistoryCleared = Notification.Name("LeafReadingHistoryCleared")
-    static let annotationsDeleted = Notification.Name("LeafAnnotationsDeleted")
+    static let readingHistoryCleared = Notification.Name("eBooksReadingHistoryCleared")
+    static let annotationsDeleted = Notification.Name("eBooksAnnotationsDeleted")
 }
 
 /// 预设下拉：内置四套在前，自定义在后；当前设置不等于任何预设时显示「自定义」

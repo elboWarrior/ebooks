@@ -2,7 +2,7 @@ import OSLog
 import SwiftUI
 import WebKit
 
-private let log = Logger(subsystem: "com.chengffei.leaf", category: "reader")
+private let log = Logger(subsystem: "studio.camille.ebooks", category: "reader")
 
 struct ReaderView: NSViewRepresentable {
     let book: BookDocument
@@ -14,7 +14,7 @@ struct ReaderView: NSViewRepresentable {
     func makeNSView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
         config.setURLSchemeHandler(BookSchemeHandler(book: book.data), forURLScheme: BookSchemeHandler.scheme)
-        config.userContentController.add(context.coordinator, name: "leaf")
+        config.userContentController.add(context.coordinator, name: "ebooks")
 
         let webView = ReaderWebView(frame: .zero, configuration: config)
         webView.navigationDelegate = context.coordinator
@@ -51,7 +51,7 @@ struct ReaderView: NSViewRepresentable {
     func updateNSView(_ webView: WKWebView, context: Context) {
         guard context.coordinator.applied != prefs else { return }
         context.coordinator.applied = prefs
-        webView.evaluateJavaScript("leaf.setPrefs(\(prefs.json))", completionHandler: nil)
+        webView.evaluateJavaScript("ebooks.setPrefs(\(prefs.json))", completionHandler: nil)
     }
 
     static func dismantleNSView(_ webView: WKWebView, coordinator: Coordinator) {
@@ -75,7 +75,7 @@ struct ReaderView: NSViewRepresentable {
         }
 
         @objc private func historyCleared(_ note: Notification) {
-            model.webView?.evaluateJavaScript("leaf.resetSpeed()", completionHandler: nil)
+            model.webView?.evaluateJavaScript("ebooks.resetSpeed()", completionHandler: nil)
         }
 
         @objc private func annotationsDeleted(_ note: Notification) { model.annotationsDeleted() }
@@ -87,7 +87,7 @@ struct ReaderView: NSViewRepresentable {
         }
 
         func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
-            guard let body = message.body as? [String: Any], let type = body["type"] as? String else { return }
+            guard message.frameInfo.isMainFrame, let body = message.body as? [String: Any], let type = body["type"] as? String else { return }
             switch type {
             case "relocate":
                 if let cfi = body["cfi"] as? String { ReadingPosition.save(cfi, for: bookID) }
@@ -160,8 +160,8 @@ struct ReaderView: NSViewRepresentable {
                 log.info("ready \(String(describing: body), privacy: .public)")
                 model.loadAnnotations()
                 #if DEBUG
-                let seed = UserDefaults.standard.integer(forKey: "LeafDebugSeed")
-                if seed > 0 { model.webView?.evaluateJavaScript("leaf.debugSeed(\(seed), \(seed / 10))", completionHandler: nil) }
+                let seed = UserDefaults.standard.integer(forKey: "eBooksDebugSeed")
+                if seed > 0 { model.webView?.evaluateJavaScript("ebooks.debugSeed(\(seed), \(seed / 10))", completionHandler: nil) }
                 #endif
             case "perf":
                 log.info("perf \(String(describing: body), privacy: .public)")
@@ -188,7 +188,9 @@ struct ReaderView: NSViewRepresentable {
             if url.scheme == BookSchemeHandler.scheme || ["blob", "about", "data"].contains(url.scheme ?? "") {
                 return .allow
             }
-            if action.navigationType == .linkActivated { NSWorkspace.shared.open(url) }
+            if action.navigationType == .linkActivated, ["http", "https", "mailto"].contains(url.scheme) {
+                NSWorkspace.shared.open(url)
+            }
             return .cancel
         }
     }
