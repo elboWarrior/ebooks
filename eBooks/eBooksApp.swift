@@ -6,7 +6,7 @@ struct eBooksApp: App {
 
     var body: some Scene {
         DocumentGroup(viewing: BookDocument.self) { file in
-            BookWindow(book: file.document)
+            OfflineBookWindow(document: file.document, fileURL: file.fileURL)
                 .frame(minWidth: 420, minHeight: 360)
                 .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
         }

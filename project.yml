@@ -4,10 +4,16 @@ options:
   deploymentTarget:
     macOS: "15.0"
   createIntermediateGroups: true
+packages:
+  ZIPFoundation:
+    url: https://github.com/weichsel/ZIPFoundation.git
+    revision: 22787ffb59de99e5dc1fbfe80b19c97a904ad48d
 targets:
   eBooks:
     type: application
     platform: macOS
+    dependencies:
+      - package: ZIPFoundation
     sources:
       - path: eBooks
       - path: Web
@@ -18,15 +24,15 @@ targets:
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.files.user-selected.read-write: true
-        com.apple.security.network.client: true # User-initiated update checks and downloads.
+        com.apple.security.network.client: true # Updates and confirmed image downloads.
     info:
       path: eBooks/Info.plist
       properties:
         CFBundleName: eBooks
         CFBundleDevelopmentRegion: en
         CFBundleDisplayName: eBooks
-        CFBundleShortVersionString: "0.5.2"
-        CFBundleVersion: "16"
+        CFBundleShortVersionString: "0.5.3"
+        CFBundleVersion: "17"
         LSMinimumSystemVersion: "15.0"
         LSApplicationCategoryType: public.app-category.books
         NSHumanReadableCopyright: "Fork of Leaf by Felix Atelier. eBooks modifications © 2026 Camille Studio. GPL-3.0."
@@ -107,10 +113,10 @@ targets:
         CODE_SIGN_IDENTITY: "-"
         DEVELOPMENT_TEAM: ""
         ENABLE_USER_SCRIPT_SANDBOXING: YES
-        MARKETING_VERSION: "0.5.2"
+        MARKETING_VERSION: "0.5.3"
         DEVELOPMENT_LANGUAGE: en
         ASSETCATALOG_COMPILER_APPICON_NAME: eBooks
-        CURRENT_PROJECT_VERSION: "16"
+        CURRENT_PROJECT_VERSION: "17"
 schemes:
   eBooks:
     build:

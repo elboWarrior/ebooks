@@ -30,7 +30,11 @@ Select a passage to highlight it or attach a note. You can export your annotatio
 
 ## Updates and connections
 
-Books, fonts, and reading progress stay on your Mac. The reader blocks remote resources embedded in EPUB pages. Clicking a web or email link opens your default browser or mail app.
+Books, fonts, and reading progress stay on your Mac. The reader blocks remote resources embedded in EPUB pages. When an EPUB references online images, eBooks lists their hosts before connecting. Choose **Keep Reading Offline** to remember that choice for this book, or use the download button to embed the images in the open EPUB. Fetching an image reveals your IP address to its host. The book keeps its filename, reading position, and annotations. You can try skipped images later from **Offline Images**.
+
+The importer reads the image bytes to identify the format. It converts images supported by macOS, including WebP, AVIF, JPEG, GIF, HEIC, and PNG, into local PNGs. Animated images retain their frames within the size limits. Static SVG artwork can be embedded when its elements and attributes pass the safety checks. Active content, private network destinations, and cross-host redirects are skipped.
+
+Clicking a web or email link opens your default browser or mail app.
 
 Choose **eBooks > Check for Updates** to contact `download.camille.studio`. If a newer build is available, choose **Update** and select the folder containing the installed app. eBooks checks the download’s SHA-256 digest and the replacement app’s signature, identity, and version before swapping the two copies. Reopen eBooks after the update. There is no scheduled check.
 
@@ -53,3 +57,5 @@ eBooks is maintained by Camille Studio under the [GNU General Public License, ve
 - [foliate-js](https://github.com/johnfactotum/foliate-js) by John Factotum handles ebook parsing and layout ([MIT](Web/foliate/LICENSE)).
 - [zip.js](https://github.com/gildas-lormeau/zip.js) by Gildas Lormeau and [fflate](https://github.com/101arrowz/fflate) by Arjun Barrett handle compressed archives ([BSD-3-Clause](Web/foliate/vendor/zip-LICENSE.txt), [MIT](Web/foliate/vendor/fflate-LICENSE.txt)).
 - The Literata Project Authors provide the bundled [Literata typeface](Web/fonts/Literata-OFL.txt) under the SIL Open Font License 1.1.
+
+EPUB editing uses [ZIPFoundation](https://github.com/weichsel/ZIPFoundation), distributed under the [MIT license](eBooks/ZIPFoundation-LICENSE.txt).

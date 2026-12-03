@@ -32,13 +32,34 @@ struct BookDocument: FileDocument {
         guard let data = configuration.file.regularFileContents else {
             throw CocoaError(.fileReadCorruptFile)
         }
+        self.init(data: data, filename: configuration.file.filename ?? "", type: configuration.contentType)
+    }
+
+    init(data: Data, filename: String, type: UTType) {
         self.data = data
-        id = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
-        isPDF = configuration.contentType.conforms(to: .pdf)
-        isEPUB = configuration.contentType.conforms(to: .epub)
-        title = ((configuration.file.filename ?? "") as NSString).deletingPathExtension
-        let type = configuration.contentType
+        id = Self.readingID(for: data)
+        isPDF = type.conforms(to: .pdf)
+        isEPUB = type.conforms(to: .epub)
+        title = (filename as NSString).deletingPathExtension
         format = [(UTType.fb2, "fb2"), (.fbz, "fbz"), (.cbz, "cbz")].first { type.conforms(to: $0.0) }?.1 ?? ""
+    }
+
+    static func digest(_ data: Data) -> String {
+        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+
+    static func readingID(for data: Data) -> String {
+        let hash = digest(data)
+        return UserDefaults.standard.string(forKey: "offlineBook." + hash) ?? hash
+    }
+
+    init(embedding data: Data, in original: BookDocument) {
+        self.data = data
+        id = original.id
+        isPDF = original.isPDF
+        isEPUB = original.isEPUB
+        title = original.title
+        format = original.format
     }
 
     func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
